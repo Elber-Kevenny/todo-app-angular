@@ -21,6 +21,9 @@ export class App {
   tarefas: Todo[] = [];
   isCompleted: boolean = false;
   tarefaDigitada: string = '';
+  isEditing: boolean = false;
+  tarefaEdit: number | null = null;
+
 
   carregarTarefas() {
     this.tarefas;
@@ -40,6 +43,17 @@ export class App {
         return { ...tarefa, completed: !tarefa.completed }
       } else {
         return tarefa
+      }
+    })
+
+  }
+
+  handleIsEditing(id: number) {
+  this.tarefas.find((tarefa) => {
+      if (id === tarefa.id) {
+        this.tarefaEdit = tarefa.id;
+      } else {
+        return
       }
     })
 

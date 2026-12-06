@@ -9,23 +9,23 @@
           [checked]="todo.completed"
           class="todo__status"
           (click)="marcarTarefa(todo.id)"
-          (dbclick)="handleEditing(todo.id)"
         />
       </label>
-      <span data-cy="TodoTitle" class="todo__title">
-        {{ todo.name }}
-      </span>
 
-      @if (isEditing) {
-        <form>
+      @if (todo.id === tarefaEdit && focado()) {
           <input
+            #areaEdicao
             data-cy="TodoTitleField"
             type="text"
             class="todo__title-field"
             placeholder="Empty todo will be deleted"
             value="{{ todo.name }}"
+            (focus)="focado.set(true)"
           />
-        </form>
+      } @else {
+         <span (click)="handleEditing(todo.id)" data-cy="TodoTitle" class="todo__title">
+        {{ todo.name }}
+      </span>
       }
       <button type="button" class="todo__remove" data-cy="TodoDelete">×</button>
     </div>
